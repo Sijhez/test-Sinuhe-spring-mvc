@@ -10,6 +10,21 @@
     <a th:href="@{/users/form}" th:text="'crear usuario (+)'"></a>
 </button>
 
+<script th:if="${createdUser != null}" th:inline="javascript">
+    var nombre = [[${createdUser.name}]];
+    var fechaNacimiento = [[${createdUser.birthDate}]];
+    var email = [[${createdUser.email}]];
+    var genero = [[${createdUser.genre}]];
+    var hobbies = [[${createdUser.hobbies}]];
+    alert(
+        "USUARIO GENERADO CON EXITO\n\n" +
+        "Nombre: " + nombre + "\n" +
+        "Fecha de nacimiento: " + fechaNacimiento + "\n" +
+        "Email: " + email + "\n" +
+        "Género: " + genero + "\n" +
+        "Hobbies: " + hobbies
+    );
+</script>
 
 </body>
 </html>

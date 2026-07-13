@@ -2,8 +2,10 @@ package com.sinuhe.test.springboot.controllers;
 
 import com.sinuhe.test.springboot.entities.User;
 import com.sinuhe.test.springboot.services.UserService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.InitBinder;
@@ -68,32 +70,19 @@ public class UserController {
         return "form";
     }
 
-//    //  formulario para generar usuario
-//    @GetMapping("/form/{id}")//incluyendo un PathVariable
-//    public String form(@PathVariable() Long id, Model model, RedirectAttributes redirectAttributes) {
-//        Optional<User> optionalUser = service.findById(id);
-//        if (optionalUser.isPresent()){
-//            model.addAttribute("user", optionalUser.get());
-//            model.addAttribute("title", "Editar Usuario");
-//
-//            return "form";
-//        } else {
-//            redirectAttributes.addFlashAttribute("error", "El usuario con ID" +
-//                    id +
-//                    " no existe");
-//            return "redirect:/users/";
-//        }
-//    }
-
     @PostMapping
-    public String form(User user,
+    public String form(@Valid User user, BindingResult bindingResult,
                         @RequestParam(required = false) String hobby1,
                         @RequestParam(required = false) String hobby2,
                         @RequestParam(required = false) String hobby3,
                         @RequestParam(required = false) String hobby4,
                         Model model, RedirectAttributes redirectAttributes) {
-        String message = (user.getId() != null && user.getId() > 0) ? "El usuario" + user.getName() + " se ha ACTUALIZADO con exito!"
-                : "El usuario" + user.getName() + " se ha creado con exito!";
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("title", "Crear Usuario");
+            return "form";
+        }
+
+        String message = "El usuario" + user.getName() + " se ha creado con exito!";
 
         String hobbies = Arrays.asList(hobby1, hobby2, hobby3, hobby4).stream()
                 .filter(h -> h != null && !h.isBlank())
@@ -102,6 +91,7 @@ public class UserController {
 
         service.save(user);//dependiendo si trae el ID se hace Update o Create
         redirectAttributes.addFlashAttribute("success", message);
+        redirectAttributes.addFlashAttribute("createdUser", user);
         return "redirect:/users/";
     }
 
