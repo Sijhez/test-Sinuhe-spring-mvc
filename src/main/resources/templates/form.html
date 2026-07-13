@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Title</title>
+</head>
+<body>
+
+<div>
+
+    <h4 th:text="${title}"></h4>
+    <a th:href="@{/}" th:text="'volver'"></a>
+
+    <form th:action="@{/users}" method="post" th:object="${user}">
+        <input type="hidden" th:field="*{id}">
+        <div>
+            <label for="name">Nombre</label>
+            <div><input type="text" th:field="*{name}" id="name"></div>
+        </div>
+        <div>
+            <label for="birthDate">Fecha de nacimiento</label>
+            <div><input type="date" th:field="*{birthDate}" id="birthDate"></div>
+        </div>
+        <div>
+            <label for="email">Email</label>
+            <div><input type="text" th:field="*{email}" id="email"></div>
+        </div>
+        <div>
+            <label for="genre">Género</label>
+            <div>
+                <select th:field="*{genre}" id="genre">
+                    <option value="Masculino">Masculino</option>
+                    <option value="Femenino">Femenino</option>
+                </select>
+            </div>
+        </div>
+        <div th:with="hobbyArr=${#strings.arraySplit(user.hobbies ?: '', ',')}">
+            <label>Hobbies</label>
+            <div>
+                <label for="hobby1">Hobby 1</label>
+                <input type="text" name="hobby1" id="hobby1" placeholder="Hobby 1"
+                       th:value="${hobbyArr.length > 0 ? #strings.trim(hobbyArr[0]) : ''}">
+            </div>
+            <div>
+                <label for="hobby2">Hobby 2</label>
+                <input type="text" name="hobby2" id="hobby2" placeholder="Hobby 2"
+                       th:value="${hobbyArr.length > 1 ? #strings.trim(hobbyArr[1]) : ''}">
+            </div>
+            <div>
+                <label for="hobby3">Hobby 3</label>
+                <input type="text" name="hobby3" id="hobby3" placeholder="Hobby 3"
+                       th:value="${hobbyArr.length > 2 ? #strings.trim(hobbyArr[2]) : ''}">
+            </div>
+            <div>
+                <label for="hobby4">Hobby 4</label>
+                <input type="text" name="hobby4" id="hobby4" placeholder="Hobby 4"
+                       th:value="${hobbyArr.length > 3 ? #strings.trim(hobbyArr[3]) : ''}">
+            </div>
+        </div>
+        <div>
+            <input type="submit" th:value="${(user.id != null && user.id > 0) ? 'Editar' : 'Crear'}">
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
